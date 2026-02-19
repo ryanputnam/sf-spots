@@ -1,0 +1,501 @@
+/* ========================================
+   SF City Guide — Courier Prime + Barlow Condensed
+   Warm off-white bg, accessible grays throughout.
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Barlow+Condensed:wght@600;700&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #EEEBE3;
+  --ink: #1A1917;        /* 14.75:1 — headings, names */
+  --ink-mid: #696560;    /* 4.85:1  — descriptions, PASS AA */
+  --rule: #C8C4BB;       /* light warm rule */
+  --pink: #E0146E;
+  --red: #ed1e00;
+  --font-sans: 'Barlow', sans-serif;        /* header title */
+  --font-display: 'Barlow Condensed', sans-serif; /* section labels */
+  --font-mono: 'Courier Prime', Courier, monospace; /* body */
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+/* --- Page shell --- */
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 32px 140px;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding: 0 60px 160px;
+  }
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.site-header {
+  padding: 40px 0 8px;
+  margin-bottom: 32px;
+}
+
+.header-svg {
+  width: 100%;
+}
+
+.header-svg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    padding: 48px 0 10px;
+    margin-bottom: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 32px 0 6px;
+    margin-bottom: 28px;
+  }
+}
+
+/* ========================================
+   Section
+   ======================================== */
+.section {
+  margin-bottom: 64px;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-intro {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+/* Museum info block */
+.section-meta-block {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.section-meta-block > * {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+.section-meta-block a {
+  text-decoration: none;
+}
+.section-meta-block a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ========================================
+   Items
+   ======================================== */
+.item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.item-num {
+  display: none;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 12px;
+}
+
+.item-name {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.35;
+  flex: 1;
+}
+
+/* Square checkbox — left */
+.item-check {
+  order: -1;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--ink-mid);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color 0.15s ease;
+  color: transparent;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  border-radius: 0;
+  overflow: visible;
+  position: relative;
+}
+
+/* SVG hidden by default, sized to bleed out */
+.item-check .check-svg {
+  width: 22px;
+  height: 22px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-38%, -68%);
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.item-check:hover {
+  border-color: var(--ink);
+}
+
+/* Checked state — box unchanged, red checkmark appears */
+.item.is-visited .item-check {
+  background: transparent;
+  border-color: var(--ink-mid);
+  color: var(--red);
+}
+
+.item.is-visited .item-check .check-svg {
+  opacity: 1;
+  color: var(--red);
+}
+
+.item.is-visited .item-body {
+  opacity: 0.35;
+}
+
+.item.is-visited .item-name {
+  color: var(--ink-mid);
+}
+
+/* Item body */
+.item-body {
+  padding: 0 0 18px 24px;
+  transition: opacity 0.3s ease;
+}
+
+.item-desc {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.92rem;
+  color: var(--ink-mid);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.item-meta > * {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+.item-meta a {
+  text-decoration: none;
+}
+.item-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.page-footer {
+  margin-top: 72px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+.anim {
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+  animation-delay: calc(var(--delay) * 0.1s + 0.15s);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ========================================
+   User Spots — "Your Spots" section
+   ======================================== */
+
+/* Section spacing — same as .section */
+.user-section {
+  margin-bottom: 64px;
+}
+
+/* Trigger button — inline text link feel */
+.add-spot-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: color 0.15s ease;
+  display: inline-block;
+}
+
+.add-spot-trigger:hover {
+  color: var(--ink);
+}
+
+/* Row that holds the trigger — sits below the list */
+.add-spot-row {
+  padding: 14px 0 4px;
+}
+
+/* Form — hidden by default, shown when .is-open */
+.add-spot-form {
+  display: none;
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--rule);
+  margin-top: 4px;
+}
+
+.add-spot-form.is-open {
+  display: block;
+}
+
+/* Individual field wrapper */
+.form-field {
+  margin-bottom: 14px;
+}
+
+/* Labels */
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin-bottom: 5px;
+}
+
+/* Inputs + textarea — match overall warmth */
+.form-input {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.4;
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: var(--rule);
+  font-family: var(--font-mono);
+}
+
+.form-input:focus {
+  border-bottom-color: var(--ink-mid);
+}
+
+/* Textarea specifics */
+.form-textarea {
+  resize: none;
+  min-height: 56px;
+}
+
+/* Action row */
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+/* Submit */
+.form-submit {
+  background: none;
+  border: 1px solid var(--ink-mid);
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.form-submit:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Cancel */
+.form-cancel {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: color 0.15s ease;
+}
+
+.form-cancel:hover {
+  color: var(--ink);
+}
+
+/* User spot delete button — small × in top-right of item-row */
+.user-item-delete {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--rule);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+  margin-left: auto;
+}
+
+.user-item-delete svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.user-item-delete:hover {
+  color: var(--ink-mid);
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+@media (max-width: 480px) {
+  .page {
+    padding: 0 24px 100px;
+  }
+  .section {
+    margin-bottom: 48px;
+  }
+  .item-body {
+    padding-left: 24px;
+  }
+  .item-name {
+    font-size: 0.72rem;
+  }
+  .item-row {
+    gap: 10px;
+  }
+}
